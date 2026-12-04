@@ -1,47 +1,88 @@
 {
-  "nombre": "Ricardo 2",
+  "nombre": "Mes 2 · Fuerza de piernas",
+  "descripcion": "Semanas 5 a 8. Dos o tres veces por semana, en días sin judo.",
   "usuario": "Ricardo",
-  "segDescanso": 30,
+  "segDescanso": 40,
   "ejercicios": [
     {
-      "actividad": "abdominales",
-      "nombre": "abdominales",
-      "series": 3,
-      "reps": 20,
-      "segRep": 3,
-      "explicacion": "Acostate boca arriba, con las rodillas flexionadas y los pies apoyados en el piso. Manos detrás de la cabeza, sin tirar del cuello. Subí despacio contrayendo el abdomen y bajá controlando."
+      "actividad": "marcha_en_el_lugar",
+      "nombre": "marcha en el lugar",
+      "series": 1,
+      "reps": 180,
+      "unidad": "segundos",
+      "explicacion": "Calentamos. Marchá en el lugar a ritmo cómodo, levantando un poco las rodillas y moviendo los brazos. Respirá por la nariz y soltá el aire por la boca."
     },
     {
-      "actividad": "flexiones",
-      "nombre": "flexiones de brazos",
-      "series": 3,
+      "actividad": "rotar_tronco",
+      "nombre": "rotaciones de tronco",
+      "series": 1,
       "reps": 20,
-      "segRep": 3,
-      "explicacion": "Boca abajo, con las manos apoyadas en el piso un poco más abiertas que los hombros y el cuerpo recto de la cabeza a los pies. Bajá el pecho doblando los codos y después empujá hasta estirar los brazos."
-    },
-    {
-      "actividad": "acostado_circulo_1",
-      "nombre": "círculos chicos con las piernas",
-      "series": 3,
-      "reps": 20,
-      "segRep": 3,
-      "explicacion": "Acostate boca arriba, con los brazos al costado del cuerpo. Levantá las piernas juntas y estiradas hacia el techo, y dibujá círculos chicos con los pies. Cada círculo es una repetición."
-    },
-    {
-      "actividad": "acostado_circulo_2",
-      "nombre": "círculos grandes con las piernas",
-      "series": 3,
-      "reps": 20,
-      "segRep": 3,
-      "explicacion": "Seguimos boca arriba, con las piernas juntas y estiradas hacia arriba. Ahora dibujá círculos grandes con las piernas, despacio y sin despegar la espalda baja del piso."
+      "segRep": 2,
+      "explicacion": "De pie, con los pies firmes y las rodillas apenas flexionadas. Brazos doblados a la altura del pecho. Girá el tronco hacia un lado y hacia el otro, sin mover la cadera."
     },
     {
       "actividad": "sentadillas",
       "nombre": "sentadillas",
       "series": 3,
-      "reps": 20,
+      "reps": 12,
+      "segRep": 4,
+      "explicacion": "Parate con los pies separados al ancho de los hombros. Bajá como si fueras a sentarte en una silla, con la espalda recta y las rodillas sin pasar la punta de los pies. Después subí empujando con los talones."
+    },
+    {
+      "actividad": "zancada_atras",
+      "nombre": "zancadas hacia atrás",
+      "series": 3,
+      "reps": 12,
+      "segRep": 4,
+      "explicacion": "De pie, con las manos en la cintura. Llevá una pierna hacia atrás y bajá hasta que la rodilla de atrás quede cerca del piso, sin golpearla. Volvé al centro y cambiá de pierna. La rodilla de adelante no pasa la punta del pie. Si necesitás, apoyate en una silla."
+    },
+    {
+      "actividad": "pelvis_2",
+      "nombre": "puente con una pierna estirada",
+      "series": 3,
+      "reps": 10,
       "segRep": 3,
-      "explicacion": "Parate con los pies separados al ancho de los hombros. Bajá como si fueras a sentarte en una silla, con la espalda recta y las rodillas sin pasar la punta de los pies. Después subí."
+      "explicacion": "Como el puente de glúteos, pero con una pierna estirada en línea con el muslo. Subí y bajá la pelvis empujando con el talón de la pierna apoyada. Hacé la mitad de las repeticiones con cada pierna."
+    },
+    {
+      "actividad": "elevar_talones",
+      "nombre": "elevaciones de talones",
+      "series": 3,
+      "reps": 20,
+      "segRep": 2,
+      "explicacion": "De pie, con una mano apoyada en la pared o en una silla para no perder el equilibrio. Subí en puntas de pie lo más alto que puedas, aguantá un segundo arriba y bajá despacio."
+    },
+    {
+      "actividad": "sentadilla_pared",
+      "nombre": "sentadilla contra la pared",
+      "series": 3,
+      "reps": 30,
+      "unidad": "segundos",
+      "explicacion": "Apoyá la espalda en la pared y bajá deslizando hasta que las rodillas queden un poco flexionadas, sin pasar la punta de los pies. Quedate quieto ahí, respirando tranquilo. Si te molestan las rodillas, no bajes tanto."
+    },
+    {
+      "actividad": "flexiones_pared",
+      "nombre": "flexiones contra la pared",
+      "series": 3,
+      "reps": 15,
+      "segRep": 3,
+      "explicacion": "Parate frente a la pared, a un paso largo de distancia, con las manos apoyadas a la altura de los hombros. Con el cuerpo recto, acercá el pecho a la pared doblando los codos y después empujá hasta estirar los brazos."
+    },
+    {
+      "actividad": "abdominales",
+      "nombre": "abdominales",
+      "series": 3,
+      "reps": 12,
+      "segRep": 3,
+      "explicacion": "Acostate boca arriba, con las rodillas flexionadas y los pies apoyados en el piso. Manos detrás de la cabeza, sin tirar del cuello. Subí despacio contrayendo el abdomen y bajá controlando."
+    },
+    {
+      "actividad": "levantar_rodillas",
+      "nombre": "rodillas arriba",
+      "series": 4,
+      "reps": 45,
+      "unidad": "segundos",
+      "explicacion": "Ahora la parte de aire. Marchá rápido en el lugar subiendo las rodillas hacia la cadera y moviendo fuerte los brazos. Sin saltar, así cuidamos las rodillas. Si te falta mucho el aire, bajá el ritmo pero no pares."
     }
   ]
 }

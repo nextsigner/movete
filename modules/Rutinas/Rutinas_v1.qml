@@ -99,11 +99,12 @@ Rectangle {
             let partes = []
             for (let k = 0; k < d.ejercicios.length; k++) {
                 let ej = d.ejercicios[k]
-                partes.push(ej.series + 'x' + ej.reps + ' ' + ej.nombre)
+                partes.push(ej.series + 'x' + ej.reps + (ej.unidad === 'segundos' ? ' seg' : '') + ' ' + ej.nombre)
             }
             let num = parseInt(nom.slice(pre.length)) || 0
             l.push({ archivo: nom, ruta: ruta, num: num,
                      nombre: d.nombre ? d.nombre : nom.replace('.json', ''),
+                     descripcion: d.descripcion ? d.descripcion : '',
                      resumen: partes.join(', '), datos: d })
         }
         l.sort(function (a, b) { return a.num - b.num })
@@ -255,6 +256,12 @@ Rectangle {
     // =====================================================================
     // Armado de los pasos
     // =====================================================================
+    // ej: "tres series de 10 abdominales" o "una serie de 30 segundos de sentadilla contra la pared"
+    function descEj(ej, series) {
+        let s = series === undefined ? ej.series : series
+        return (s === 1 ? 'una serie de ' : numero(s) + ' series de ') + ej.reps +
+               (ej.unidad === 'segundos' ? ' segundos de ' : ' ') + ej.nombre
+    }
     function numero(n) {
         return ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][n] || ('' + n)
     }
@@ -272,7 +279,7 @@ Rectangle {
             add({ decir: '¡Ya!', espera: 1200, titulo: '¡Ya!' })
             let partes = []
             for (let i = 0; i < rr.length; i++)
-                partes.push(numero(rr[i].series) + ' series de ' + rr[i].reps + ' ' + rr[i].nombre)
+                partes.push(descEj(rr[i]))
             let resumen = partes.length > 1
                 ? partes.slice(0, -1).join(', ') + ' y ' + partes[partes.length - 1]
                 : partes[0]
@@ -286,7 +293,7 @@ Rectangle {
             add({ decir: '¡Ya!', espera: 1200, titulo: '¡Ya!' })
         }
 
-        let ordinales = ['Primer', 'Segundo', 'Tercer', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo']
+        let ordinales = ['Primer', 'Segundo', 'Tercer', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Undécimo', 'Duodécimo']
         for (let k = desde; k < L.length; k++) {
             let it = L[k]
             let ej = rr[it.ej]
@@ -296,16 +303,25 @@ Rectangle {
                 add({ decir: (ordinales[it.ej] || 'Siguiente') + ' ejercicio: ' + ej.nombre + '. ' + (ej.explicacion || ''),
                       espera: 2500, titulo: nom, fijo: true })
             }
-            add({ decir: 'Serie ' + it.s + ' de ' + it.n + ' de ' + ej.nombre + '. ¡Vamos!',
-                  espera: 1000, titulo: tit, inicioSerie: k })
+            let porTiempo = ej.unidad === 'segundos'
+            // por tiempo: cuenta de a 5 segundos (o de a 1 si no es múltiplo de 5)
+            let paso = porTiempo ? (ej.reps % 5 === 0 ? 5 : 1) : 1
             let segRep = ej.segRep > 0 ? ej.segRep : 3
-            for (let rep = 1; rep <= ej.reps; rep++) {
+            let inicio = { decir: 'Serie ' + it.s + ' de ' + it.n + ' de ' + ej.nombre + '. ¡Vamos!',
+                           espera: 1000, titulo: tit, inicioSerie: k }
+            if (porTiempo) { inicio.espera = Math.max(300, paso * 1000 - 700); inicio.fijo = true }
+            add(inicio)
+            for (let rep = paso; rep <= ej.reps; rep += paso) {
                 let txt = '' + rep
-                let o = { espera: Math.max(300, segRep * 1000 - 700), titulo: tit + '\n' + rep + ' / ' + ej.reps }
-                if (rep === ej.reps - 2 && ej.reps >= 6) txt = rep + ', ¡faltan dos!'
+                let o = porTiempo
+                    ? { espera: Math.max(300, paso * 1000 - 700), fijo: true,
+                        titulo: tit + '\n' + rep + ' / ' + ej.reps + ' segundos' }
+                    : { espera: Math.max(300, segRep * 1000 - 700), titulo: tit + '\n' + rep + ' / ' + ej.reps }
+                if (!porTiempo && rep === ej.reps - 2 && ej.reps >= 6) txt = rep + ', ¡faltan dos!'
+                if (porTiempo && ej.reps - rep === 10 && ej.reps >= 30) txt = rep + ', ¡quedan diez!'
                 if (rep === ej.reps) {
                     let pct = Math.round(100 * (k + 1) / L.length)
-                    txt = rep + '. ¡Muy bien! Serie terminada. ' +
+                    txt = (porTiempo ? '¡Tiempo! ' : rep + '. ') + '¡Muy bien! Serie terminada. ' +
                           (k + 1 < L.length ? 'Llevamos el ' + pct + ' por ciento de la rutina.' : '¡Completaste el cien por ciento!')
                     o.finSerie = k
                     o.espera = 800
@@ -438,12 +454,13 @@ Rectangle {
             let ej = rutina[e]
             let datos = { actividad: ej.actividad, usuario: usuario, series: cuenta[e], cantidad: ej.reps,
                           ms: n.getTime(), rutina: archivo.replace('.json', '') }
+            if (ej.unidad) datos.unidad = ej.unidad
             let json = JSON.stringify(datos).replace(/'/g, "''")
             let sql = "INSERT INTO registros (fecha, json) VALUES ('" + fecha + "', '" + json + "');"
             if (unik.sqlQuery(sql)) {
                 let act = ('' + ej.actividad).replace(/'/g, "''")
                 unik.sqlQuery("INSERT INTO actividades (act) VALUES ('" + act + "');")
-                partes.push(numero(cuenta[e]) + (cuenta[e] === 1 ? ' serie de ' : ' series de ') + ej.reps + ' ' + ej.nombre)
+                partes.push(descEj(ej, cuenta[e]))
             } else {
                 ok = false
             }
@@ -564,6 +581,15 @@ Rectangle {
                     }
                     Text {
                         width: parent.width
+                        text: modelData.descripcion
+                        visible: text !== ''
+                        color: 'white'
+                        font.pixelSize: r.fs * 0.8
+                        font.bold: true
+                        wrapMode: Text.WordWrap
+                    }
+                    Text {
+                        width: parent.width
                         text: modelData.resumen
                         color: 'white'
                         font.pixelSize: r.fs * 0.75
@@ -577,7 +603,7 @@ Rectangle {
                     onClicked: r.elegirRutina(modelData)
                 }
                 Accessible.role: Accessible.Button
-                Accessible.name: modelData.nombre + '. ' + modelData.resumen
+                Accessible.name: modelData.nombre + '. ' + modelData.descripcion + ' ' + modelData.resumen
                 Accessible.onPressAction: r.elegirRutina(modelData)
             }
         }

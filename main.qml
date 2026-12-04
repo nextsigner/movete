@@ -43,6 +43,13 @@ Window {
         "acostado_circulo_2",
         "pelvis_1",
         "pelvis_2",
+        "marcha_en_el_lugar",
+        "sentadilla_silla",
+        "sentadilla_pared",
+        "elevar_talones",
+        "flexiones_pared",
+        "zancada_atras",
+        "subir_escalon",
 
         "rotar_cuello",
         "rotar_tronco",
@@ -95,7 +102,11 @@ Window {
         target: qmlErrorLogger
         onMessagesChanged:{
             let msg=qmlErrorLogger.messages[qmlErrorLogger.messages.length-1]
-            if(msg.indexOf('QSqlQuery:prepare')<0){
+            //Avisos que no afectan a movete y no se muestran en el log:
+            //- QSqlQuery::prepare (consultas antes de abrir la base)
+            //- QIODevice::read (QSslSocket): device not open (lo genera la red de Runik, no movete)
+            let omitir = msg.indexOf('QSqlQuery:')>=0 || (msg.indexOf('QSslSocket')>=0 && msg.indexOf('device not open')>=0)
+            if(!omitir){
                 log.text+=''+msg+'<br>'
             }
         }

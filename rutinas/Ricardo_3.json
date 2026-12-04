@@ -1,0 +1,88 @@
+{
+  "nombre": "Mes 3 · Fuerza y aire para el judo",
+  "descripcion": "Semanas 9 a 12. Dos o tres veces por semana, en días sin judo.",
+  "usuario": "Ricardo",
+  "segDescanso": 30,
+  "ejercicios": [
+    {
+      "actividad": "marcha_en_el_lugar",
+      "nombre": "marcha en el lugar",
+      "series": 1,
+      "reps": 180,
+      "unidad": "segundos",
+      "explicacion": "Calentamos. Marchá en el lugar a ritmo cómodo, levantando un poco las rodillas y moviendo los brazos. Respirá por la nariz y soltá el aire por la boca."
+    },
+    {
+      "actividad": "rotar_tronco",
+      "nombre": "rotaciones de tronco",
+      "series": 1,
+      "reps": 20,
+      "segRep": 2,
+      "explicacion": "De pie, con los pies firmes y las rodillas apenas flexionadas. Brazos doblados a la altura del pecho. Girá el tronco hacia un lado y hacia el otro, sin mover la cadera."
+    },
+    {
+      "actividad": "sentadillas_6kg",
+      "nombre": "sentadillas con pesa de 6 kilos",
+      "series": 3,
+      "reps": 12,
+      "segRep": 4,
+      "explicacion": "Igual que la sentadilla, pero sosteniendo la pesa de 6 kilos con las dos manos frente al pecho. Bajá controlando y subí empujando con los talones, con la espalda recta."
+    },
+    {
+      "actividad": "subir_escalon",
+      "nombre": "subir al escalón",
+      "series": 3,
+      "reps": 16,
+      "segRep": 3,
+      "explicacion": "Usá un escalón firme o el primer escalón de una escalera, con la baranda al alcance. Subí con una pierna empujando con todo el pie, subí la otra, y bajá de a una. Alterná la pierna que sube primero."
+    },
+    {
+      "actividad": "zancada_atras",
+      "nombre": "zancadas hacia atrás",
+      "series": 3,
+      "reps": 16,
+      "segRep": 4,
+      "explicacion": "De pie, con las manos en la cintura. Llevá una pierna hacia atrás y bajá hasta que la rodilla de atrás quede cerca del piso, sin golpearla. Volvé al centro y cambiá de pierna. La rodilla de adelante no pasa la punta del pie. Si necesitás, apoyate en una silla."
+    },
+    {
+      "actividad": "pelvis_2",
+      "nombre": "puente con una pierna estirada",
+      "series": 3,
+      "reps": 12,
+      "segRep": 3,
+      "explicacion": "Como el puente de glúteos, pero con una pierna estirada en línea con el muslo. Subí y bajá la pelvis empujando con el talón de la pierna apoyada. Hacé la mitad de las repeticiones con cada pierna."
+    },
+    {
+      "actividad": "sentadilla_pared",
+      "nombre": "sentadilla contra la pared",
+      "series": 3,
+      "reps": 45,
+      "unidad": "segundos",
+      "explicacion": "Apoyá la espalda en la pared y bajá deslizando hasta que las rodillas queden un poco flexionadas, sin pasar la punta de los pies. Quedate quieto ahí, respirando tranquilo. Si te molestan las rodillas, no bajes tanto."
+    },
+    {
+      "actividad": "flexiones",
+      "nombre": "flexiones de brazos",
+      "series": 3,
+      "reps": 8,
+      "segRep": 3,
+      "explicacion": "Boca abajo, con las manos apoyadas en el piso un poco más abiertas que los hombros. Si cuesta, apoyá las rodillas. Bajá el pecho doblando los codos, con el cuerpo recto, y empujá hasta estirar los brazos."
+    },
+    {
+      "actividad": "acostado_bicicleta",
+      "nombre": "bicicleta acostado",
+      "series": 3,
+      "reps": 20,
+      "segRep": 2,
+      "explicacion": "Acostate boca arriba con las manos al costado del cuerpo. Levantá las piernas y pedaleá en el aire, despacio y controlando, sin despegar la espalda baja del piso. Cada pedalada de una pierna es una repetición."
+    },
+    {
+      "actividad": "levantar_rodillas",
+      "nombre": "rodillas arriba",
+      "series": 5,
+      "reps": 60,
+      "unidad": "segundos",
+      "explicacion": "Ahora la parte de aire. Marchá rápido en el lugar subiendo las rodillas hacia la cadera y moviendo fuerte los brazos. Sin saltar, así cuidamos las rodillas. Si te falta mucho el aire, bajá el ritmo pero no pares."
+    }
+  ]
+}
