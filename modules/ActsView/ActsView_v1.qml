@@ -129,6 +129,17 @@ Rectangle {
                 wrapMode: Text.WordWrap
                 visible: r.cAct !== ''
             }
+            Text {
+                //Solo las actividades físicas tienen registro de series.
+                property bool conSeries: r.cAct !== '' && app.esFisica(r.cAct) && r.j && r.j.data && r.j.data.series!==undefined
+                text: conSeries?'<b>Series: '+r.j.data.series+'<br>Cantidad por serie: '+r.j.data.cantidad+'<br>Total: '+(r.j.data.series*r.j.data.cantidad)+'</b>':''
+                textFormat: Text.RichText
+                font.pixelSize: r.fs
+                color: apps.fontColor
+                width: r.width-app.fs*2
+                wrapMode: Text.WordWrap
+                visible: conSeries
+            }
             Row{
                 spacing: app.fs
                 visible: r.cAct !== ''

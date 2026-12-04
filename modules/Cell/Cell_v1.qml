@@ -75,6 +75,8 @@ Rectangle{
                     border.color: 'white'
                     color: 'transparent'
                     property var j: JSON.parse(modelData)
+                    //Solo las actividades físicas muestran series y cantidad.
+                    property bool conSeries: app.esFisica(xCell.j.data.actividad) && xCell.j.data.series!==undefined
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
@@ -97,6 +99,7 @@ Rectangle{
                         border.color: apps.fontColor
                         radius: width*0.5
                         color: apps.backgroundColor
+                        visible: xCell.conSeries
                         Text{
                             text: ''+xCell.j.data.series
                             font.pixelSize: parent.width*0.6
@@ -113,6 +116,7 @@ Rectangle{
                         color: apps.backgroundColor
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
+                        visible: xCell.conSeries
                         Text{
                             text: ''+xCell.j.data.cantidad
                             font.pixelSize: parent.width*0.6

@@ -16,6 +16,8 @@ Rectangle {
     // Guardamos la actividad seleccionada y su índice para evitar recorrer el Flow
     property string cAct: ''
     property int selectedIndex: -1
+    //Solo las actividades físicas llevan registro de series.
+    property bool esFisica: app.esFisica(r.cAct)
 
     property int altoBotones: ((r.width-app.fs*0.5)-(flow.spacing*(cantCols-1)))/cantCols
     property int cantCols: 2
@@ -181,6 +183,7 @@ Rectangle {
             }
             Row {
                 spacing: app.fs
+                visible: r.esFisica
                 Text {
                     text: "Series: "
                     font.pixelSize: r.fs
@@ -200,6 +203,7 @@ Rectangle {
             }
             Row {
                 spacing: app.fs
+                visible: r.esFisica
                 Text {
                     text: "Cantidad por serie: "
                     font.pixelSize: r.fs
@@ -218,6 +222,7 @@ Rectangle {
             }
             Row{
                 spacing: app.fs
+                visible: r.esFisica
                 Text {
                     text: "Cantidad total: "+(parseInt(spSeries.value*spSeriesCant.value))
                     font.pixelSize: r.fs
@@ -237,12 +242,16 @@ Rectangle {
                         let j={}
                         let d = new Date(Date.now())
                         const fecha = ""+r.d+"/"+r.m+"/"+r.a;//'9/10/2026';
-                        const jsonData = JSON.stringify({
-                                                            actividad: r.cAct,
-                                                            series: spSeries.value,
-                                                            cantidad: spSeriesCant.value,
-                                                            ms: d.getTime()
-                                                        });
+                        let datos = {
+                            actividad: r.cAct,
+                            ms: d.getTime()
+                        }
+                        //Las series y la cantidad por serie solo se guardan en actividades físicas.
+                        if(r.esFisica){
+                            datos.series = spSeries.value
+                            datos.cantidad = spSeriesCant.value
+                        }
+                        const jsonData = JSON.stringify(datos);
                         let sql = `INSERT INTO registros (fecha, json) VALUES ('${fecha}', '${jsonData}');`;
                         let ejecutado = unik.sqlQuery(sql)
                         //log.text+='Ejecutado: '+ejecutado+'\nSQL:'+sql
@@ -313,35 +322,10 @@ Rectangle {
                     "fumar.jpeg"
             ]
         }else{
-            aActs=[
-                    "hidratarse.jpeg",
-                    "bicicleta_fija.jpeg",
-                    "abdominales.jpeg",
-                    "saltando_en_el_lugar.jpeg",
-                    "levantar_rodillas.jpeg",
-                    "biceps_3kg.jpeg",
-                    "biceps_6kg.jpeg",
-
-                    "acostado_bicicleta.jpeg",
-                    "acostado_tijera_1.jpeg",
-                    "acostado_tijera_2.jpeg",
-                    "acostado_circulo_1.jpeg",
-                    "acostado_circulo_2.jpeg",
-
-                    "rotar_cuello.jpeg",
-                    "rotar_tronco.jpeg",
-                    "rotar_hombros_1.jpeg",
-                    "rotar_hombros_2.jpeg",
-                    "rotar_hombros_3.jpeg",
-                    "sentadillas_3kg.jpeg",
-                    "sentadillas_6kg.jpeg",
-                    "sentadillas.jpeg",
-                    "flexiones.jpeg",
-                    "vuelos_laterales_3kg.jpeg",
-                    "pesandose.jpeg",
-                    "judo_amateur.jpeg",
-                    "judo_competitivo.jpeg"
-            ]
+            //La lista de actividades físicas está en app.aActsFisicas (main.qml)
+            for(var f=0;f<app.aActsFisicas.length;f++){
+                aActs.push(app.aActsFisicas[f]+'.jpeg')
+            }
         }
         let a=[]
         let sql='SELECT act, COUNT(*) AS total

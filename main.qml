@@ -22,6 +22,41 @@ Window {
     property int dSelected: -1
     property int mSelected: -1
     property int aSelected: -1
+
+    //Actividades físicas (de gym): solo estas guardan series y cantidad por serie.
+    property var aActsFisicas: [
+        "hidratarse",
+        "bicicleta_fija",
+        "abdominales",
+        "saltando_en_el_lugar",
+        "levantar_rodillas",
+        "biceps_3kg",
+        "biceps_6kg",
+
+        "acostado_bicicleta",
+        "acostado_tijera_1",
+        "acostado_tijera_2",
+        "acostado_circulo_1",
+        "acostado_circulo_2",
+
+        "rotar_cuello",
+        "rotar_tronco",
+        "rotar_hombros_1",
+        "rotar_hombros_2",
+        "rotar_hombros_3",
+        "sentadillas_3kg",
+        "sentadillas_6kg",
+        "sentadillas",
+        "flexiones",
+        "vuelos_laterales_3kg",
+        "pesandose",
+        "judo_amateur",
+        "judo_competitivo"
+    ]
+    function esFisica(act){
+        if(!act)return false
+        return app.aActsFisicas.indexOf((''+act).replace('.jpeg', ''))>=0
+    }
     onDateSelectedChanged: {
         app.dSelected=app.dateSelected.getDate()
         app.mSelected=app.dateSelected.getMonth()+1
