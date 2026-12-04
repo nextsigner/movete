@@ -141,9 +141,9 @@ Rectangle {
         titulo = nombreRutina
         if (serieGuardada > 0) {
             mensaje = 'La última vez quedaste en ' + listaSeries[serieGuardada].etiqueta +
-                      '. Tocá Play para seguir desde ahí, o elegí una serie de la lista.'
+                      '. Tocá Empezar para seguir desde ahí, o elegí una serie de la lista.'
         } else {
-            mensaje = 'Tocá Play cuando estés listo.'
+            mensaje = 'Tocá Empezar cuando estés listo.'
         }
         hablar(titulo + '. ' + mensaje)
     }
@@ -482,6 +482,21 @@ Rectangle {
         hablar(mensaje)
     }
 
+    // Cancela la rutina: no registra nada, borra el progreso guardado y vuelve a la lista.
+    // La próxima vez que se abra, empieza desde cero.
+    function cancelar() {
+        detener()
+        serieActual = -1
+        let f = []
+        for (let j = 0; j < totalSeries; j++) f.push(false)
+        hechasFlags = f
+        serieGuardada = 0
+        guardar()
+        vista = 'lista'
+        cargarLista()
+        hablar('Rutina cancelada. No se registró nada.')
+    }
+
     Timer { id: tmr; repeat: false; onTriggered: r.siguiente('') }
     Timer {
         id: timerVoz
@@ -759,23 +774,35 @@ Rectangle {
             }
         }
 
+        // Empezar/Parar, Terminar (registra lo hecho) y Cancelar (no registra nada y resetea)
         RowLayout {
             Layout.fillWidth: true
-            spacing: r.fs * 0.3
+            spacing: r.fs * 0.2
             BotonGrande {
                 Layout.fillWidth: true
+                Layout.preferredWidth: 1
                 Layout.preferredHeight: r.fs * 2.4
-                tam: r.fs * 1.2
-                text: !r.enMarcha ? 'Play' : (r.pausado ? 'Seguir' : 'Pausa')
+                tam: r.fs * 0.9
+                text: !r.enMarcha ? 'Empezar' : (r.pausado ? 'Seguir' : 'Parar')
                 onClicked: r.play()
             }
             BotonGrande {
                 Layout.fillWidth: true
+                Layout.preferredWidth: 1
                 Layout.preferredHeight: r.fs * 2.4
-                tam: r.fs * 1.2
+                tam: r.fs * 0.9
                 text: 'Terminar'
                 Accessible.name: 'Terminar y registrar las series hechas'
                 onClicked: r.terminar()
+            }
+            BotonGrande {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.preferredHeight: r.fs * 2.4
+                tam: r.fs * 0.9
+                text: 'Cancelar'
+                Accessible.name: 'Cancelar la rutina sin registrar nada'
+                onClicked: r.cancelar()
             }
         }
     }

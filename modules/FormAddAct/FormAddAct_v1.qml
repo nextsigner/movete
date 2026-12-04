@@ -326,7 +326,9 @@ Rectangle {
 
                     "tomar_gaseosa.jpeg",
                     "tomar_alcohol.jpeg",
-                    "fumar.jpeg"
+                    "fumar.jpeg",
+
+                    "amor.jpeg"
             ]
         }else{
             //La lista de actividades físicas está en app.aActsFisicas (main.qml)
