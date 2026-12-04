@@ -247,6 +247,7 @@ Rectangle {
                         const fecha = ""+r.d+"/"+r.m+"/"+r.a;//'9/10/2026';
                         let datos = {
                             actividad: r.cAct,
+                            usuario: apps.usuario,
                             ms: d.getTime()
                         }
                         //Las series y la cantidad por serie solo se guardan en actividades físicas.
@@ -292,6 +293,9 @@ Rectangle {
         }
     }
     function actualizarActs(){
+        //Los CheckBox llaman a esta función al crearse (7 formularios, uno por día).
+        //Si el formulario no está a la vista o la base no está abierta, no se consulta nada.
+        if(!r.visible || !app.sqlOpen)return
         let aActs=[]
         if(apps.tipoActs===0){
             aActs=[

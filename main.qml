@@ -5,6 +5,7 @@ import unik.Unik 1.0
 
 import WeekDateSel 1.0
 import Cell 1.0
+import Rutinas 1.0
 
 Window {
     id: app
@@ -70,6 +71,8 @@ Window {
         property color fontColor: 'white'
         property date currentWeek
         property int tipoActs: 0
+        //Nombre del usuario: se pide la primera vez que se abre movete
+        property string usuario: ''
         onCurrentWeekChanged: {
             app.ciHoy=-1
             let nd= new Date(currentWeek.getTime())
@@ -175,10 +178,135 @@ Window {
                 anchors.centerIn: parent
             }
         }
+        //Botón R: abre el panel de rutinas del usuario
+        Rectangle{
+            id: btnRutinas
+            width: app.fs*4
+            height: width
+            border.width: 1
+            border.color: 'white'
+            color: '#333'
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: app.fs
+            anchors.left: parent.left
+            anchors.leftMargin: app.fs
+            visible: apps.usuario!==''
+            Accessible.role: Accessible.Button
+            Accessible.name: 'Rutinas'
+            Accessible.onPressAction: panelRutinas.abrir()
+            MouseArea{
+                anchors.fill: parent
+                onClicked: panelRutinas.abrir()
+            }
+            Text{
+                text: "<b>R</b>"
+                font.pixelSize: parent.width*0.7
+                color: apps.fontColor
+                anchors.centerIn: parent
+            }
+        }
+    }
+    //Saludo arriba a la izquierda. Tocándolo se puede cambiar el nombre.
+    Text{
+        id: txtUsuario
+        text: '<b>Hola, '+apps.usuario+'</b>'
+        visible: apps.usuario!==''
+        font.pixelSize: app.fs*1.2
+        color: apps.fontColor
+        anchors.left: parent.left
+        anchors.leftMargin: app.fs*2
+        anchors.top: parent.top
+        anchors.topMargin: app.fs*0.5
+        Accessible.role: Accessible.Button
+        Accessible.name: 'Usuario '+apps.usuario+'. Tocá para cambiar el nombre.'
+        MouseArea{
+            anchors.fill: parent
+            onClicked: {
+                tiNombre.text=apps.usuario
+                xNombre.visible=true
+            }
+        }
+    }
+    Rutinas{
+        id: panelRutinas
+        anchors.fill: parent
+        z: 50
+    }
+    //Pantalla para escribir el nombre (la primera vez o al tocar el saludo)
+    Rectangle{
+        id: xNombre
+        anchors.fill: parent
+        color: apps.backgroundColor
+        z: 100
+        visible: apps.usuario===''
+        MouseArea{anchors.fill: parent} //no deja tocar lo que está detrás
+        Column{
+            anchors.centerIn: parent
+            width: parent.width*0.85
+            spacing: app.fs*1.5
+            Text{
+                width: parent.width
+                text: '<b>¿Cómo te llamás?</b>'
+                font.pixelSize: app.fs*2
+                color: apps.fontColor
+                wrapMode: Text.WordWrap
+                horizontalAlignment: Text.AlignHCenter
+                Accessible.role: Accessible.Heading
+                Accessible.name: '¿Cómo te llamás?'
+            }
+            Rectangle{
+                width: parent.width
+                height: app.fs*4
+                color: 'black'
+                border.width: 3
+                border.color: 'white'
+                radius: app.fs*0.5
+                TextInput{
+                    id: tiNombre
+                    anchors.fill: parent
+                    anchors.margins: app.fs*0.5
+                    font.pixelSize: app.fs*2
+                    font.bold: true
+                    color: 'white'
+                    verticalAlignment: TextInput.AlignVCenter
+                    horizontalAlignment: TextInput.AlignHCenter
+                    clip: true
+                    maximumLength: 30
+                    Accessible.role: Accessible.EditableText
+                    Accessible.name: 'Nombre'
+                    onAccepted: app.guardarNombre()
+                }
+            }
+            Rectangle{
+                width: parent.width
+                height: app.fs*4
+                color: maGuardar.pressed?'#333':'black'
+                border.width: 3
+                border.color: 'white'
+                radius: app.fs*0.5
+                opacity: tiNombre.text.trim()!==''?1.0:0.5
+                Accessible.role: Accessible.Button
+                Accessible.name: 'Guardar nombre'
+                Accessible.onPressAction: app.guardarNombre()
+                MouseArea{
+                    id: maGuardar
+                    anchors.fill: parent
+                    onClicked: app.guardarNombre()
+                }
+                Text{
+                    text: '<b>Guardar</b>'
+                    font.pixelSize: app.fs*2
+                    color: 'white'
+                    anchors.centerIn: parent
+                }
+            }
+        }
     }
     Item{
         id: itemSqlite
         Component.onCompleted: {
+            //Se abre la base y se crean las tablas UNA sola vez.
+            //Hasta que app.sqlOpen sea true, ningún componente consulta la base.
             let dataBaseFullPath=unik.getPath(3)+'/movete.sqlite'
             unik.sqliteInit(dataBaseFullPath)
             let sql='CREATE TABLE IF NOT EXISTS registros
@@ -188,6 +316,14 @@ Window {
                                     json TEXT NOT NULL
                                 )'
             let ejecutado = unik.sqlQuery(sql)
+            if(ejecutado){
+                sql='CREATE TABLE IF NOT EXISTS actividades
+                                (
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    act TEXT NOT NULL
+                                )'
+                unik.sqlQuery(sql)
+            }
             app.sqlOpen=ejecutado
             status.text='Ejecutado: '+app.sqlOpen
         }
@@ -293,25 +429,26 @@ Window {
                 if(wd.cw!==wd.cws)app.ciHoy=i
             }
         }
-        if(app.sqlOpen){
-            let sql='CREATE TABLE IF NOT EXISTS registros
-                                (
-                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                    fecha TEXT NOT NULL,
-                                    json TEXT NOT NULL
-                                )'
-            app.sqlOpen = unik.sqlQuery(sql)
-            sql='CREATE TABLE IF NOT EXISTS actividades
-                                (
-                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                    act TEXT NOT NULL
-                                )'
-            let creado = unik.sqlQuery(sql)
-        }
+        //Las tablas ya se crean una sola vez en itemSqlite
         wd.setCurrentWeek()
         //let nd=new Date(Date.now())
         //app.dateSelected = new Date(nd.getFullYear(), nd.getMonth(), nd.getDate())
     }
+    function guardarNombre(){
+        let n=tiNombre.text.trim()
+        if(n==='')return
+        n=n.charAt(0).toUpperCase()+n.slice(1)
+        apps.usuario=n
+        xNombre.visible=false
+        Qt.inputMethod.hide()
+    }
+    //Refresca las actividades de los días (solo consulta el día seleccionado)
+    function actualizarCeldas(){
+        for(var i=0;i<colDias.children.length;i++){
+            if(colDias.children[i].isCell)colDias.children[i].actualizar()
+        }
+    }
+    onSqlOpenChanged: if(sqlOpen) actualizarCeldas()
     function insertarRegistro(fecha, jsonData){
         //const fecha = '9/10/2026';
         //const jsonData = JSON.stringify({ actividad: "Abdominales", realizado: false });

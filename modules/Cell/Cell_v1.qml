@@ -19,7 +19,9 @@ Rectangle{
     property int altoBotones: ((r.width-app.fs*0.5)-(flowActs.spacing*(cantCols-1)))/cantCols
     property int cantCols: 4
     property bool selected: (app.dSelected!==r.d || app.mSelected!==r.m || app.aSelected!==r.a)?false:(app.ciHoy===r.ni || (app.dSelected===r.d && app.mSelected===r.m && app.aSelected===r.a))
+    //Solo consulta la base el día seleccionado (es el único que muestra actividades)
     onDChanged: actualizar()
+    onSelectedChanged: actualizar()
     //onMChanged: actualizar()
     //onAChanged: actualizar()
     ActsView{
@@ -167,18 +169,8 @@ Rectangle{
 
 //    }
 
-    Timer{
-        running: app.ciHoy===r.ni || (app.dSelected===r.d && app.mSelected===r.m && app.aSelected===r.a)
-        repeat: false
-        interval: 1000
-        onTriggered: {
-            actualizar()
-            //r.opacity-=0.1
-        }
-    }
-
     function actualizar(){
-        if(!app.sqlOpen)return
+        if(!app.sqlOpen || !r.selected || r.d<0)return
         let sql='SELECT id, json FROM registros WHERE fecha = "'+r.d+'/'+r.m+'/'+r.a+'";'
         let cons=unik.getSqlData(sql);
         //if(cons.length>0){

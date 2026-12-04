@@ -1,0 +1,47 @@
+{
+  "nombre": "Ricardo 2",
+  "usuario": "Ricardo",
+  "segDescanso": 30,
+  "ejercicios": [
+    {
+      "actividad": "abdominales",
+      "nombre": "abdominales",
+      "series": 3,
+      "reps": 20,
+      "segRep": 3,
+      "explicacion": "Acostate boca arriba, con las rodillas flexionadas y los pies apoyados en el piso. Manos detrás de la cabeza, sin tirar del cuello. Subí despacio contrayendo el abdomen y bajá controlando."
+    },
+    {
+      "actividad": "flexiones",
+      "nombre": "flexiones de brazos",
+      "series": 3,
+      "reps": 20,
+      "segRep": 3,
+      "explicacion": "Boca abajo, con las manos apoyadas en el piso un poco más abiertas que los hombros y el cuerpo recto de la cabeza a los pies. Bajá el pecho doblando los codos y después empujá hasta estirar los brazos."
+    },
+    {
+      "actividad": "acostado_circulo_1",
+      "nombre": "círculos chicos con las piernas",
+      "series": 3,
+      "reps": 20,
+      "segRep": 3,
+      "explicacion": "Acostate boca arriba, con los brazos al costado del cuerpo. Levantá las piernas juntas y estiradas hacia el techo, y dibujá círculos chicos con los pies. Cada círculo es una repetición."
+    },
+    {
+      "actividad": "acostado_circulo_2",
+      "nombre": "círculos grandes con las piernas",
+      "series": 3,
+      "reps": 20,
+      "segRep": 3,
+      "explicacion": "Seguimos boca arriba, con las piernas juntas y estiradas hacia arriba. Ahora dibujá círculos grandes con las piernas, despacio y sin despegar la espalda baja del piso."
+    },
+    {
+      "actividad": "sentadillas",
+      "nombre": "sentadillas",
+      "series": 3,
+      "reps": 20,
+      "segRep": 3,
+      "explicacion": "Parate con los pies separados al ancho de los hombros. Bajá como si fueras a sentarte en una silla, con la espalda recta y las rodillas sin pasar la punta de los pies. Después subí."
+    }
+  ]
+}
