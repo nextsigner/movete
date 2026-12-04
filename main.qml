@@ -12,6 +12,8 @@ Window {
     width: Qt.platform.os==='android'?640:608
     height: Qt.platform.os==='android'?480:1080
     visible: true
+    //Pantalla completa en Android: oculta la barra de la hora y los botones del sistema
+    visibility: Qt.platform.os === 'android' ? Window.FullScreen : Window.Windowed
     title: "MOVETE"
     color: apps.backgroundColor
     property int fs: width*0.035

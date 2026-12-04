@@ -13,6 +13,9 @@ Rectangle {
     visible: false
 
     property real fs: Math.min(r.width, r.height) * 0.05
+    //Márgenes por si Android igual muestra la barra de arriba o los botones de abajo
+    property real mArriba: r.fs * 0.4 + SafeArea.margins.top
+    property real mAbajo: r.fs * 0.6 + SafeArea.margins.bottom
     property string vista: 'lista'      // 'lista' o 'clase'
     property string usuario: apps.usuario
 
@@ -508,6 +511,8 @@ Rectangle {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: r.fs * 0.4
+        anchors.topMargin: r.mArriba
+        anchors.bottomMargin: r.mAbajo
         spacing: r.fs * 0.4
         visible: r.vista === 'lista'
 
@@ -603,6 +608,8 @@ Rectangle {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: r.fs * 0.4
+        anchors.topMargin: r.mArriba
+        anchors.bottomMargin: r.mAbajo
         spacing: r.fs * 0.3
         visible: r.vista === 'clase'
 
