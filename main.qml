@@ -38,6 +38,7 @@ Window {
         "acostado_tijera_2",
         "acostado_circulo_1",
         "acostado_circulo_2",
+        "pelvis_1",
 
         "rotar_cuello",
         "rotar_tronco",

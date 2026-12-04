@@ -193,7 +193,9 @@ Rectangle {
 
                 NsSpinBox {
                     id: spSeries
-                    fs: app.fs*2
+                    //Mismo tamaño en los dos spinbox
+                    fs: app.fs*1.5
+                    width: app.fs*15
                     from: 1
                     to: 50
                     value: 1
@@ -212,7 +214,8 @@ Rectangle {
                 }
                 NsSpinBox {
                     id: spSeriesCant
-                    fs: app.fs
+                    fs: app.fs*1.5
+                    width: app.fs*15
                     from: 1
                     to: 500
                     value: 10
